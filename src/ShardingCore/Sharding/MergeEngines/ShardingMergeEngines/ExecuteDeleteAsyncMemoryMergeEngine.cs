@@ -1,4 +1,4 @@
-#if EFCORE7 || EFCORE8 || EFCORE9 || EFCORE10
+#if EFCORE7 || EFCORE8 || EFCORE9 || EFCORE10 || EFCORE11
 using ShardingCore.Sharding.MergeEngines.Executors.Abstractions;
 using ShardingCore.Sharding.MergeEngines.Executors.Methods;
 using ShardingCore.Sharding.MergeEngines.ShardingMergeEngines.Abstractions.InMemoryMerge;

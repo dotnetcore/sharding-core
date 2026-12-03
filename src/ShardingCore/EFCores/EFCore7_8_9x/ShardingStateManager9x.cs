@@ -1,4 +1,4 @@
-#if EFCORE9 || EFCORE10
+#if EFCORE9 || EFCORE10 || EFCORE11
 
 using System;
 using System.Collections.Generic;
@@ -64,8 +64,13 @@ namespace ShardingCore.EFCores
         {
             //ApplyShardingConcepts();
             int i = 0;
+#if EFCORE11
+            var autoTransactionsEnabled = Context.Database.AutoTransactionBehavior != AutoTransactionBehavior.Never;
+#else
+            var autoTransactionsEnabled = Context.Database.AutoTransactionsEnabled;
+#endif
             //如果是内部开的事务就内部自己消化
-            if (Context.Database.AutoTransactionsEnabled && Context.Database.CurrentTransaction == null &&
+            if (autoTransactionsEnabled && Context.Database.CurrentTransaction == null &&
                 _currentShardingDbContext.GetShardingExecutor().IsMultiDbContext)
             {
                 using (var tran = Context.Database.BeginTransaction())
@@ -87,8 +92,13 @@ namespace ShardingCore.EFCores
         {
             //ApplyShardingConcepts();
             int i = 0;
+#if EFCORE11
+            var autoTransactionsEnabled = Context.Database.AutoTransactionBehavior != AutoTransactionBehavior.Never;
+#else
+            var autoTransactionsEnabled = Context.Database.AutoTransactionsEnabled;
+#endif
             //如果是内部开的事务就内部自己消化
-            if (Context.Database.AutoTransactionsEnabled && Context.Database.CurrentTransaction == null &&
+            if (autoTransactionsEnabled && Context.Database.CurrentTransaction == null &&
                 _currentShardingDbContext.GetShardingExecutor().IsMultiDbContext)
             {
                 using (var tran = await Context.Database.BeginTransactionAsync(cancellationToken))

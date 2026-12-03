@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ShardingCore.Core.VirtualRoutes.DataSourceRoutes.RouteRuleEngine;
 using ShardingCore.Core.VirtualRoutes.TableRoutes.RoutingRuleEngine;
 using ShardingCore.Exceptions;
@@ -125,7 +125,7 @@ namespace ShardingCore.Sharding.ShardingExecutors
                     case nameof(RelationalQueryableExtensions.ExecuteDelete):
                         return _executeDeleteQueryableCombine;
 #endif
-#if EFCORE9 || EFCORE10
+#if EFCORE9 || EFCORE10 || EFCORE11
                     case nameof(EntityFrameworkQueryableExtensions.ExecuteUpdate):
                         return _executeUpdateQueryableCombine;
                     case nameof(EntityFrameworkQueryableExtensions.ExecuteDelete):

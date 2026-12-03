@@ -64,6 +64,7 @@ high performance lightweight solution for efcore sharding table and sharding dat
 - second version is efcore version 
 - other version use last version
 -
+- efcore11 use shardingcore7.11.x.x
 - efcore10 use shardingcore7.10.x.x
 - efcore9 use shardingcore7.9.x.x
 - efcore8 use shardingcore7.8.x.x

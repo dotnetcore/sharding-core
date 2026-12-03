@@ -54,7 +54,7 @@ namespace ShardingCore.Sharding.MergeEngines.Executors.Methods
 
 #endif
 
-#if EFCORE10
+#if EFCORE10 || EFCORE11
 using System;
 using System.Linq;
 using System.Linq.Expressions;
@@ -105,7 +105,7 @@ namespace ShardingCore.Sharding.MergeEngines.Executors.Methods
                 throw new ShardingCoreInvalidOperationException(GetStreamMergeContext().MergeQueryCompilerContext.GetQueryExpression().ShardingPrint());
             }
             var source = queryable.As<IQueryable<TEntity>>();
-            //efcore10原生执行方式:将efcore构建好的setters表达式原样重放到当前路由对应的queryable上
+            //efcore10及以上原生执行方式:将efcore构建好的setters表达式原样重放到当前路由对应的queryable上
             var executeUpdateExpression = Expression.Call(
                 EntityFrameworkQueryableExtensions.ExecuteUpdateMethodInfo.MakeGenericMethod(typeof(TEntity)),
                 source.Expression,

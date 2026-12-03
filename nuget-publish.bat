@@ -1,5 +1,6 @@
 :start
 ::定义版本
+set EFCORE11=7.11.2.1
 set EFCORE10=7.10.2.1
 set EFCORE9=7.9.2.1
 set EFCORE8=7.8.2.1

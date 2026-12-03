@@ -12,8 +12,8 @@ namespace ShardingCore.Sharding.ShardingExecutors.QueryableCombines
     {
         public override IQueryable DoCombineQueryable(IQueryable queryable, Expression secondExpression, IQueryCompilerContext queryCompilerContext)
         {
-#if EFCORE10
-            //efcore10的ExecuteUpdate第二个参数是 new ITuple[]{ new Tuple<Delegate,object>(p=>p.Prop,value),... } 的NewArrayExpression
+#if EFCORE10 || EFCORE11
+            //efcore10及以上的ExecuteUpdate第二个参数是 new ITuple[]{ new Tuple<Delegate,object>(p=>p.Prop,value),... } 的NewArrayExpression
             if (secondExpression is NewArrayExpression)
             {
                 return queryable;
@@ -29,8 +29,8 @@ namespace ShardingCore.Sharding.ShardingExecutors.QueryableCombines
 
         public override QueryCombineResult GetDefaultQueryCombineResult(IQueryable queryable, Expression secondExpression, IQueryCompilerContext queryCompilerContext)
         {
-#if EFCORE10
-            //efcore10直接保留efcore构建好的setters表达式,后续在各个路由查询上原样重放
+#if EFCORE10 || EFCORE11
+            //efcore10及以上直接保留efcore构建好的setters表达式,后续在各个路由查询上原样重放
             Expression settersExpression = secondExpression is NewArrayExpression ? secondExpression : null;
             return new ExecuteUpdateCombineResult(settersExpression, queryable, queryCompilerContext);
 #else

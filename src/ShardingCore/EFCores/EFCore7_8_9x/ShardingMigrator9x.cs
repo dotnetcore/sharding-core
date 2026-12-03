@@ -1,5 +1,5 @@
 
-#if  EFCORE9 || EFCORE10
+#if  EFCORE9 || EFCORE10 || EFCORE11
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;

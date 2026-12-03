@@ -6,7 +6,7 @@ namespace ShardingCore.Sharding.ShardingExecutors.QueryableCombines
 {
     public class ExecuteUpdateCombineResult: QueryCombineResult
     {
-#if EFCORE10
+#if EFCORE10 || EFCORE11
         private readonly Expression _settersExpression;
 
         public ExecuteUpdateCombineResult(Expression settersExpression, IQueryable queryable, IQueryCompilerContext queryCompilerContext) : base(queryable, queryCompilerContext)
